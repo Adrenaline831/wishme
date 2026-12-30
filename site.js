@@ -2,6 +2,7 @@
   const names=new Set(["index.html","main.html","archive.html","stats.html","letter.html"]);
   const base=new URL("./",location.href);
   let cleanup=null, request=0;
+  const pages=new Map();
   function initialize(){
     if(cleanup)cleanup();
     cleanup=window.initGlobe() || window.initStats() || null;
@@ -15,10 +16,16 @@
     const id=++request;
     try{
       const resource=new URL(url.href);
-      resource.searchParams.set("_view","2");
-      const response=await fetch(resource.href,{cache:"no-cache"});
-      if(!response.ok)throw new Error("Page unavailable");
-      const html=await response.text();
+      resource.searchParams.set("_view","3");
+      const key=resource.href;
+      if(!pages.has(key)){
+        const pending=fetch(key).then(response=>{
+          if(!response.ok)throw new Error("Page unavailable");
+          return response.text();
+        }).catch(error=>{pages.delete(key);throw error});
+        pages.set(key,pending);
+      }
+      const html=await pages.get(key);
       const doc=new DOMParser().parseFromString(html,"text/html");
       const main=doc.querySelector("main.postcard"), nav=doc.querySelector("nav.page-nav");
       if(!main || !nav)throw new Error("Invalid page");
