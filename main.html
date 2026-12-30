@@ -24,11 +24,11 @@ ol{list-style:none;padding:0}li{border-bottom:1px solid #c9a35b55;padding:8px}li
 // ВПИШИ СЮДА две строки из песен
 const QUOTE1="[первая строка]", QUOTE2="[вторая строка]";
 // Скриншоты: положи файлы рядом и впиши имена, например ["1.jpg","2.jpg"]
-const SHOTS=[];
+const SHOTS=["images/5211110694307179628.jpg","images/5215237809986283276.jpg","images/5215237809986283326.jpg","images/5251213632878619176.jpg","images/5251213632878619178.jpg","images/5305586647535657874.jpg","images/5305729373593872222.jpg","images/5305729373593872224.jpg","images/5305729373593872226.jpg"];
 const R="Коты выбирают ее сами|Тяжёлый люкс|Ахн волосы|Не злится|Красный диплом|Разрешила кусаться|Красивый почерк|Мечта свекрови|Умная|Носит шапку|Old money style 🔥🔥🔥|Обещала угостить шоколадкой Казахстан|Загадочная|Идеальные портреты|Фарфоровая кожа|Будущий блогер|Лучшая в рисовании|Дорого пахнет|Утро в 5:00|VIP-казашка|Есть увлечения|Потешная|101 грамота|Невероятная улыбка|Дисциплинированная|Квин невер край|Эстетик фото|Красивые глаза|Фанбаза ✓|Умеет слушать|Амбициозная|✂.|Живёт во дворце|Любит математику|Муза|Милая|С дипломом 20 в 1|Ахн голос|Шарит за нишевые мемы|Гордость нации|Модельная внешность|Талантливая|Сдаст сессию укладкой|Не носит дурацкие дизайны маникюра|Женственная|Greenflag|Умеет спикать инглиш|Хот|102 грамота уже в печати|Продуктивная|Лучший рост|Недосягаемая|Творческая|В сферах, которыми интересуется, ей нет равных|София ш".split("|");
-let n=0;
+const list=document.getElementById("list"), count=document.getElementById("count"), btn=document.getElementById("btn"), me=document.getElementById("me"), arch=document.getElementById("arch"), shots=document.getElementById("shots"), letter=document.getElementById("letter");
 let n=0,timer=null;
-function next(){const li=document.createElement("li"),b=document.createElement("b");b.textContent=n+1;li.append(b,R[n++]);li.className="new";list.append(li);count.textContent=n+"/55";li.scrollIntoView({behavior:"smooth",block:"center"});if(n==55){clearInterval(timer);btn.remove()}}
+function next(){const li=document.createElement("li"),b=document.createElement("b");b.textContent=n+1;li.append(b,R[n++]);li.className="new";list.append(li);count.textContent=n+"/55";li.scrollIntoView({behavior:"smooth",block:"center"});if(n==55){clearInterval(timer);timer=null;btn.remove()}}
 function play(){if(timer){clearInterval(timer);timer=null;btn.textContent="Продолжить"}else{btn.textContent="Пауза";timer=setInterval(next,2500);next()}}
 function run(){let v=0;const t=setInterval(()=>{v=Math.min(v+23,1000);me.textContent=v<1000?v:"1000+";if(v==1000)clearInterval(t)},30)}
 if(!SHOTS.length)arch.remove();SHOTS.forEach(s=>{const i=new Image();i.src=s;i.alt="Наш заход в Roblox";shots.append(i)});
