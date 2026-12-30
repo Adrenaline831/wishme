@@ -8,7 +8,10 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main>
+<main class="postcard">
+<span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+<span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+<div class="postmark" aria-hidden="true"></div>
 <section>
 <h1>Архив крутых моментов</h1>
 <p>Наши моменты в Roblox.</p>
@@ -24,30 +27,12 @@
 <img src="./images/5305729373593872226.jpg" alt="Момент в Roblox № 9" loading="lazy">
 </div>
 </section>
-<section>
-<h2>Секретная статистика</h2>
-<p>Имя в «Белых ночах»</p><div class="big">200</div>
-<p>А я упоминал</p><div class="big" id="me">0</div>
-<button id="count-btn" type="button">Посчитать</button>
-</section>
 </main>
 <nav class="page-nav" aria-label="Навигация по страницам">
 <a href="./main.html">← Назад</a>
-<span class="step">3 / 4</span>
-<a href="./letter.html">К письму →</a>
+<span class="step">3 / 5</span>
+<a href="./stats.html">Статистика →</a>
 </nav>
-<script>
-document.getElementById("count-btn").addEventListener("click",function(){
-  const el=document.getElementById("me");
-  this.disabled=true;
-  let n=0;
-  const timer=setInterval(()=>{
-    n=Math.min(n+23,1000);
-    el.textContent=n===1000?"1000+":n;
-    if(n===1000){clearInterval(timer);document.getElementById("count-btn").disabled=false}
-  },30);
-});
-</script>
 <script src="./snow.js" defer></script>
 </body>
 </html>
