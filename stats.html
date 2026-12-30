@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Секретная статистика · 55/55</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="postcard">
+<span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+<span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+<div class="postmark" aria-hidden="true"></div>
+<section>
+<h1>Секретная статистика</h1>
+<div class="stat-panel">
+<p class="stat-caption">«Белые ночи» · Настенька</p>
+<div class="stat-number">138</div>
+<p class="stat-caption">упоминаний имени</p>
+</div>
+<p>За всё время повести «Белые ночи» герой произнёс имя «Настенька» 138 раз. Это говорит о том, насколько сильно он её ценил и уважал, искренне ставя на первое место.</p>
+<div class="stat-panel">
+<p class="stat-caption">А я упоминал</p>
+<div class="stat-number" id="me" aria-live="polite">0</div>
+<button id="count-btn" type="button">Посчитать</button>
+</div>
+</section>
+</main>
+<nav class="page-nav" aria-label="Навигация по страницам">
+<a href="./archive.html">← Назад</a>
+<span class="step">4 / 5</span>
+<a href="./letter.html">К письму →</a>
+</nav>
+<script>
+document.getElementById("count-btn").addEventListener("click",function(){
+  const el=document.getElementById("me"), button=this;
+  button.disabled=true;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="1000+";button.disabled=false;return}
+  let n=0;
+  const timer=setInterval(()=>{
+    n=Math.min(n+23,1000);el.textContent=n===1000?"1000+":n;
+    if(n===1000){clearInterval(timer);button.disabled=false}
+  },30);
+});
+</script>
+<script src="./snow.js" defer></script>
+</body>
+</html>
