@@ -32,18 +32,9 @@
 <span class="step">4 / 5</span>
 <a href="./letter.html">К письму →</a>
 </nav>
-<script>
-document.getElementById("count-btn").addEventListener("click",function(){
-  const el=document.getElementById("me"), button=this;
-  button.disabled=true;
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="1000+";button.disabled=false;return}
-  let n=0;
-  const timer=setInterval(()=>{
-    n=Math.min(n+23,1000);el.textContent=n===1000?"1000+":n;
-    if(n===1000){clearInterval(timer);button.disabled=false}
-  },30);
-});
-</script>
+<script src="./globe.js?v=1" defer></script>
+<script src="./stats.js?v=1" defer></script>
+<script src="./site.js?v=1" defer></script>
 <script src="./music.js?v=1" defer></script>
 <script src="./snow.js" defer></script>
 </body>
