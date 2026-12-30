@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Софии, 55/55</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#0f2a22;--w:#5a1420;--i:#f3ead7;--a:#c9a35b}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1d4536,var(--g) 60%);color:var(--i);font:500 20px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center}
+section{max-width:600px;margin:auto;padding:56px 20px;position:relative}
+h1{font-size:64px;margin:0;color:var(--a)}h2{color:var(--a);font-size:32px}
+button{font:700 19px "Cormorant Garamond",Georgia,serif;background:var(--w);color:var(--i);border:1px solid var(--a);padding:12px 24px;margin:6px;cursor:pointer}
+ol{list-style:none;padding:0}li{border-bottom:1px solid #c9a35b55;padding:8px}li b{color:var(--a);margin-right:10px}
+.shots{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.shots img{width:44%;border:8px solid var(--i);border-bottom-width:28px}
+#btn{position:sticky;bottom:16px}li.new{animation:in 1s}@keyframes in{from{opacity:0}}
+.big{font-size:56px;color:var(--a)}
+#letter{display:none;background:var(--i);color:#2b1d14;text-align:left;padding:28px;border:3px double var(--a);white-space:pre-line}
+.snow{position:fixed;top:-20px;pointer-events:none;color:#fff8;animation:f linear infinite}@keyframes f{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+</style></head><body>
+<section><p>🎄 ✦ 🕯️</p><p>София, под Новый год принято подводить итоги. Я подвёл один, самый приятный. Устраивайся поудобнее и никуда не спеши.</p><h1>55/55</h1><h2>София, с Новым годом</h2></section>
+<section><h2>55 причин</h2><p id="count">0/55</p><ol id="list" aria-live="polite"></ol><button id="btn" onclick="play()">Начать</button></section>
+<section id="arch"><h2>Архив Roblox</h2><div class="shots" id="shots"></div></section>
+<section><h2>Секретная статистика</h2><p>Имя в «Белых ночах»</p><div class="big">200</div><p>А я упоминал</p><div class="big" id="me">0</div><button onclick="run()">Посчитать</button></section>
+<section><button onclick="letter.style.display='block';this.remove()">✉️ Открыть письмо</button><div id="letter"></div></section>
+<script>
+// ВПИШИ СЮДА две строки из песен
+const QUOTE1="[первая строка]", QUOTE2="[вторая строка]";
+// Скриншоты: положи файлы рядом и впиши имена, например ["1.jpg","2.jpg"]
+const SHOTS=[];
+const R="Коты выбирают ее сами|Тяжёлый люкс|Ахн волосы|Не злится|Красный диплом|Разрешила кусаться|Красивый почерк|Мечта свекрови|Умная|Носит шапку|Old money style 🔥🔥🔥|Обещала угостить шоколадкой Казахстан|Загадочная|Идеальные портреты|Фарфоровая кожа|Будущий блогер|Лучшая в рисовании|Дорого пахнет|Утро в 5:00|VIP-казашка|Есть увлечения|Потешная|101 грамота|Невероятная улыбка|Дисциплинированная|Квин невер край|Эстетик фото|Красивые глаза|Фанбаза ✓|Умеет слушать|Амбициозная|✂.|Живёт во дворце|Любит математику|Муза|Милая|С дипломом 20 в 1|Ахн голос|Шарит за нишевые мемы|Гордость нации|Модельная внешность|Талантливая|Сдаст сессию укладкой|Не носит дурацкие дизайны маникюра|Женственная|Greenflag|Умеет спикать инглиш|Хот|102 грамота уже в печати|Продуктивная|Лучший рост|Недосягаемая|Творческая|В сферах, которыми интересуется, ей нет равных|София ш".split("|");
+let n=0;
+let n=0,timer=null;
+function next(){const li=document.createElement("li"),b=document.createElement("b");b.textContent=n+1;li.append(b,R[n++]);li.className="new";list.append(li);count.textContent=n+"/55";li.scrollIntoView({behavior:"smooth",block:"center"});if(n==55){clearInterval(timer);btn.remove()}}
+function play(){if(timer){clearInterval(timer);timer=null;btn.textContent="Продолжить"}else{btn.textContent="Пауза";timer=setInterval(next,2500);next()}}
+function run(){let v=0;const t=setInterval(()=>{v=Math.min(v+23,1000);me.textContent=v<1000?v:"1000+";if(v==1000)clearInterval(t)},30)}
+if(!SHOTS.length)arch.remove();SHOTS.forEach(s=>{const i=new Image();i.src=s;i.alt="Наш заход в Roblox";shots.append(i)});
+letter.textContent=`Уважаемая София. Поскольку вы празднуете, поздравляю вас с этим крутым праздником.
+Для меня 2026 был, наверное, самым тяжёлым в жизни, но его завершение, а именно повторное знакомство с тобой — стало лучшим подарком.
+Благодарен тебе за совместное время, очень рад был встретиться, хоть и не вживую. Все люди по-своему особенны, но ты особенная среди особенных, если так рассуждать. В своём столь юном возрасте ты смогла собрать сильнейшие карты и характеристики, которые часто приходят только с возрастом.
+Если бы ты была строкой из песни, то, во-первых, это была бы "${QUOTE1}", а, во-вторых, "${QUOTE2}". Мне кажется, это хорошо тебе подходит. Ты тяжело трудишься, и я знаю, что ты достигнешь своей цели. Поэтому желаю не опускать рук и работать в том же темпе. Тебе, конечно, не нужно об этом напоминать, но лучше тягость от усталости, чем тягость от сожалений.
+Всего хорошего, София. Будь такой же прекрасной, какой ты есть сейчас.`;
+for(let i=0;i<30;i++){const s=document.createElement("span");s.className="snow";s.textContent="•";s.style.cssText=`left:${Math.random()*100}vw;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*9}s`;document.body.append(s)}
+</script></body></html>
