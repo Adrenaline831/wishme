@@ -1,0 +1,14 @@
+name = "why55-notes"
+main = "worker.mjs"
+compatibility_date = "2026-12-30"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "why55-notes"
+
+[build]
+command = "node sync-notes.mjs"
+
