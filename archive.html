@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архив крутых моментов · 55/55</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<section>
+<h1>Архив крутых моментов</h1>
+<p>Наши моменты в Roblox.</p>
+<div class="shots">
+<img src="./images/5211110694307179628.jpg" alt="Момент в Roblox № 1" loading="lazy">
+<img src="./images/5215237809986283276.jpg" alt="Момент в Roblox № 2" loading="lazy">
+<img src="./images/5215237809986283326.jpg" alt="Момент в Roblox № 3" loading="lazy">
+<img src="./images/5251213632878619176.jpg" alt="Момент в Roblox № 4" loading="lazy">
+<img src="./images/5251213632878619178.jpg" alt="Момент в Roblox № 5" loading="lazy">
+<img src="./images/5305586647535657874.jpg" alt="Момент в Roblox № 6" loading="lazy">
+<img src="./images/5305729373593872222.jpg" alt="Момент в Roblox № 7" loading="lazy">
+<img src="./images/5305729373593872224.jpg" alt="Момент в Roblox № 8" loading="lazy">
+<img src="./images/5305729373593872226.jpg" alt="Момент в Roblox № 9" loading="lazy">
+</div>
+</section>
+<section>
+<h2>Секретная статистика</h2>
+<p>Имя в «Белых ночах»</p><div class="big">200</div>
+<p>А я упоминал</p><div class="big" id="me">0</div>
+<button id="count-btn" type="button">Посчитать</button>
+</section>
+</main>
+<nav class="page-nav" aria-label="Навигация по страницам">
+<a href="./main.html">← Назад</a>
+<span class="step">3 / 4</span>
+<a href="./letter.html">К письму →</a>
+</nav>
+<script>
+document.getElementById("count-btn").addEventListener("click",function(){
+  const el=document.getElementById("me");
+  this.disabled=true;
+  let n=0;
+  const timer=setInterval(()=>{
+    n=Math.min(n+23,1000);
+    el.textContent=n===1000?"1000+":n;
+    if(n===1000){clearInterval(timer);document.getElementById("count-btn").disabled=false}
+  },30);
+});
+</script>
+<script src="./snow.js" defer></script>
+</body>
+</html>
