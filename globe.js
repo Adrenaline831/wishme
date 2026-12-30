@@ -16,8 +16,12 @@ try {
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(drawn))}catch(e){}}
 function showNote(i){
   paper.hidden=false;
-  paper.classList.remove("pop");
-  paper.classList.add("pop");
+  if(paper.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    paper.animate([
+      {opacity:0,transform:"translate(-50%,20%) rotate(15deg) scale(.5)"},
+      {opacity:1,transform:"translate(-50%,-50%) rotate(-10deg) scale(1)"}
+    ],{duration:450,easing:"ease-out"});
+  }
   current.textContent=R[i];
   current.hidden=false;
 }
