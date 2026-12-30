@@ -93,3 +93,10 @@ body{
 .letter-card{box-shadow:0 5px 22px #08171055;background:linear-gradient(135deg,#f8efdc,#e8d6b3)}
 @media(max-width:480px){.postmark{margin-top:19px;height:40px}.postcard .intro{padding-top:22px}.page-nav{padding-bottom:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.music-control{
+  position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+  z-index:10;margin:0;padding:9px 13px;border-radius:999px;font-size:16px;
+  box-shadow:0 3px 14px #07140e99;line-height:1.2
+}
+@media(max-width:480px){.music-control{font-size:14px;padding:8px 10px}}
