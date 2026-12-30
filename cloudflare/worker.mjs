@@ -46,6 +46,7 @@ async function poll(env) {
   const response = await telegram(env, "getUpdates", {
     offset: saved ? Number(saved.value) : 0, limit: 20, timeout: 0, allowed_updates: ["message"]
   });
+  await db.prepare("INSERT OR REPLACE INTO state (key,value) VALUES (?,?)").bind("telegram_status", response.ok ? "ok" : "error " + response.code).run();
   if (!response.ok) return;
   const statements = [];
   for (const update of response.result) {
