@@ -1,5 +1,5 @@
 (() => {
-  const names=new Set(["index.html","main.html","archive.html","stats.html","letter.html"]);
+  const names=new Set(["index.html","intro.html","main.html","archive.html","stats.html","letter.html"]);
   const base=new URL("./",location.href);
   let cleanup=null, request=0;
   function initialize(){
@@ -35,6 +35,13 @@
       if(id===request)location.href=url.href;
     }
   }
+  document.addEventListener("submit",event=>{
+    if(event.target.id!=="attention-form")return;
+    event.preventDefault();
+    const answer=event.target.querySelector("input").value.trim();
+    const result=event.target.querySelector("#attention-result");
+    result.textContent=answer==="0204Stasof"?"Верно! Можно начинать открытку.":"Почитай инструкцию в README и попробуй ещё раз.";
+  });
   document.addEventListener("click",event=>{
     if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
     const link=event.target.closest("a[href]");
