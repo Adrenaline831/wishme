@@ -17,7 +17,6 @@ function save(){try{localStorage.setItem(storageKey,JSON.stringify(drawn))}catch
 function showNote(i){
   paper.hidden=false;
   paper.classList.remove("pop");
-  void paper.offsetWidth;
   paper.classList.add("pop");
   current.textContent=R[i];
   current.hidden=false;
@@ -35,7 +34,8 @@ function updateProgress(){
   btn.disabled=busy||drawn.length===total;
   btn.textContent=drawn.length===total?"Все записки собраны":busy?"Шар трясётся…":"Встряхнуть шар";
 }
-for(let i=0;i<42;i++){
+const compact=window.matchMedia("(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches;
+for(let i=0;i<(compact?12:24);i++){
   const f=document.createElement("span");f.className="flake";
   const size=2+Math.random()*3;
   f.style.left=(5+Math.random()*90)+"%";f.style.top=(5+Math.random()*88)+"%";
