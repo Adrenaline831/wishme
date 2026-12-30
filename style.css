@@ -49,3 +49,47 @@ body{min-height:100vh}
 .shots img{box-sizing:border-box;max-width:100%;height:auto}
 section{box-sizing:border-box}
 @media(max-width:420px){.shots img{width:90%}.page-nav{justify-content:center}}
+
+/* Winter postcard */
+body{
+  background-color:#102820;
+  background-image:radial-gradient(ellipse at 50% 0,#315443 0,transparent 48%),
+    radial-gradient(circle at 12% 22%,#e8d6a62b 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 64%,#e8d6a625 0 1px,transparent 2px),
+    linear-gradient(160deg,#112b22,#0b1e18);
+  background-size:auto,83px 97px,113px 127px,auto;
+  background-attachment:fixed;
+}
+.postcard{
+  position:relative;box-sizing:border-box;max-width:760px;margin:clamp(12px,3vw,38px) auto 0;
+  width:calc(100% - 28px);border:1px solid #c9a35b9c;border-radius:5px;
+  background:linear-gradient(135deg,#274738ed,#172f25f5 55%,#20392def);
+  box-shadow:0 20px 55px #06140e80,inset 0 0 0 5px #12291f,inset 0 0 0 6px #c9a35b55;
+  isolation:isolate;
+}
+.corner{position:absolute;width:clamp(44px,11vw,90px);aspect-ratio:1;
+  background:url("./corner.svg") center/contain no-repeat;pointer-events:none;opacity:.9}
+.corner.tl{top:8px;left:8px}.corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+.corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.br{bottom:8px;right:8px;transform:scale(-1)}
+.postmark{height:54px;width:150px;max-width:40%;margin:27px auto 0;
+  background:url("./crest.svg") center/contain no-repeat;opacity:.95}
+.postcard section{padding:clamp(24px,6vw,50px) clamp(18px,5vw,38px)}
+.postcard .intro{padding-top:32px;padding-bottom:clamp(54px,10vw,100px)}
+.postcard h1,.postcard h2{line-height:1.15;text-wrap:balance}
+.postcard h1{font-size:clamp(36px,7vw,64px);color:#e1c38a;text-shadow:0 2px 12px #091a12}
+.postcard h2{color:#e1c38a}
+.postcard p{overflow-wrap:anywhere}
+.page-nav{max-width:760px}
+.page-nav a,.next-link,.bot-link,button{
+  border-color:#c9a35b;background-color:#551e28;box-shadow:0 3px 10px #08171055;
+}
+.page-nav a:focus-visible,.next-link:focus-visible,.bot-link:focus-visible,button:focus-visible{
+  outline:2px solid #f6dfaa;outline-offset:3px
+}
+.stat-number{font-size:clamp(64px,17vw,118px);line-height:1;color:#e4c78e;font-weight:700;
+  text-shadow:0 3px 20px #d2b57828;font-variant-numeric:lining-nums}
+.stat-panel{border-top:1px solid #c9a35b77;border-bottom:1px solid #c9a35b77;padding:25px 8px;margin:24px 0}
+.stat-caption{font-size:17px;color:#dbc69e;letter-spacing:.04em}
+.letter-card{box-shadow:0 5px 22px #08171055;background:linear-gradient(135deg,#f8efdc,#e8d6b3)}
+@media(max-width:480px){.postmark{margin-top:19px;height:40px}.postcard .intro{padding-top:22px}.page-nav{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
