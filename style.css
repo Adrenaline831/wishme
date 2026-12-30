@@ -58,7 +58,7 @@ body{
     radial-gradient(circle at 76% 64%,#e8d6a625 0 1px,transparent 2px),
     linear-gradient(160deg,#112b22,#0b1e18);
   background-size:auto,83px 97px,113px 127px,auto;
-  background-attachment:fixed;
+  background-attachment:scroll;
 }
 .postcard{
   position:relative;box-sizing:border-box;max-width:760px;margin:clamp(12px,3vw,38px) auto 0;
@@ -100,3 +100,20 @@ body{
   box-shadow:0 3px 14px #07140e99;line-height:1.2
 }
 @media(max-width:480px){.music-control{font-size:14px;padding:8px 10px}}
+
+/* Reduce paint work on phones and tablets. */
+body{background-attachment:scroll}
+html:not(:focus-within) .snow{pointer-events:none}
+.snow{will-change:transform}
+@media(max-width:768px),(pointer:coarse){
+  .snow{display:none}
+  body{background-image:linear-gradient(160deg,#193a2d,#0b1e18)}
+  .postcard{box-shadow:0 5px 16px #06140e55,inset 0 0 0 5px #12291f}
+  .postcard h1,.stat-number{text-shadow:none}
+  .glass{box-shadow:inset -5px -7px 12px #071a1577}
+  .glass:after{background:linear-gradient(135deg,#ffffff30,transparent 38%)}
+  .shaking .flake{animation:none}
+  .globe-stage.shaking{animation-duration:.65s}
+  .letter-card,.page-nav a,.next-link,.bot-link,button{box-shadow:none}
+  .shots img{content-visibility:auto;contain-intrinsic-size:auto 160px}
+}
