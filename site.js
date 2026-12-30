@@ -14,7 +14,9 @@
   async function navigate(url, push){
     const id=++request;
     try{
-      const response=await fetch(url.href);
+      const resource=new URL(url.href);
+      resource.searchParams.set("_view","2");
+      const response=await fetch(resource.href,{cache:"no-cache"});
       if(!response.ok)throw new Error("Page unavailable");
       const html=await response.text();
       const doc=new DOMParser().parseFromString(html,"text/html");
